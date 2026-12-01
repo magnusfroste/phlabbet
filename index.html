@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>pH-labbet – syror och baser</title>
+  <meta name="description" content="Droppa vardagens ämnen i rödkålssaft och se färgen slå om. Sur, neutral eller basisk? Neutralisera syran och klara quizet.">
+  <meta name="theme-color" content="#5b2a86">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+    <section class="screen" id="home">
+      <h1>pH-labbet</h1>
+      <p class="lead">Droppa vardagens ämnen i rödkålssaft och se färgen slå om. Sur, neutral eller basisk? Neutralisera syran och klara quizet.</p>
+      <div class="stations"><button class="station" data-go="test" type="button"><span class="emoji">🧪</span><b>Rödkålstestet</b><small>testa nio ämnen</small><i id="star-test"></i></button><button class="station" data-go="sort" type="button"><span class="emoji">⚖️</span><b>Sur eller basisk?</b><small>gissa – sen avslöjas pH</small><i id="star-sort"></i></button><button class="station" data-go="neutral" type="button"><span class="emoji">💧</span><b>Neutralisera</b><small>droppa tills det blir pH 7</small><i id="star-neutral"></i></button><button class="station" data-go="quiz" type="button"><span class="emoji">📝</span><b>Quiz</b><small>åtta frågor, med förklaring</small><i id="star-quiz"></i></button></div>
+      <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten.</p>
+    </section>
+    <section class="screen" id="test" hidden>
+      <h2>Rödkålstestet</h2>
+      <p class="task">Rödkålssaft är en <b>indikator</b>: den byter färg efter hur surt eller basiskt något är. Droppa i ett ämne i taget.</p>
+      <div class="lab"><svg class="beaker" viewBox="0 0 200 240" aria-hidden="true"><path d="M40 20h120v12h-8v168a20 20 0 0 1-20 20H68a20 20 0 0 1-20-20V32h-8z" fill="#fff" stroke="#24183a" stroke-width="6"/><rect id="liquid" x="54" y="80" width="92" height="132" rx="12" fill="#6a5acd"/><circle id="drop" cx="100" cy="-20" r="10" fill="#fff8"/></svg>
+        <div class="reading"><span id="ph-big">pH 7</span><span id="ph-word">rödkålssaft</span></div></div>
+      <div class="scale" id="scale" aria-label="pH-skalan 0 till 14"></div>
+      <div class="things" id="things"></div>
+      <p class="feedback" id="test-fb" aria-live="assertive"></p>
+    </section>
+    <section class="screen" id="sort" hidden>
+      <h2>Sur eller basisk? <span class="count" id="sort-count"></span></h2>
+      <p class="question" id="sort-q"></p>
+      <div class="choices" id="sort-choices"></div>
+      <p class="feedback" id="sort-fb" aria-live="assertive"></p>
+    </section>
+    <section class="screen" id="neutral" hidden>
+      <h2>Neutralisera <span class="count" id="neu-count"></span></h2>
+      <p class="task">Bägaren innehåller <b>saltsyra</b>. Droppa i <b>natriumhydroxid</b> (en bas) tills lösningen blir neutral – <b>pH 7</b>. Få droppar = fler stjärnor!</p>
+      <div class="lab"><svg class="beaker" viewBox="0 0 200 240" aria-hidden="true"><path d="M40 20h120v12h-8v168a20 20 0 0 1-20 20H68a20 20 0 0 1-20-20V32h-8z" fill="#fff" stroke="#24183a" stroke-width="6"/><rect id="liquid2" x="54" y="80" width="92" height="132" rx="12" fill="#d6204e"/></svg>
+        <div class="reading"><span id="ph2-big">pH 1</span><span id="ph2-word">sur</span><span class="drops" id="drops">0 droppar</span></div></div>
+      <div class="row">
+        <button class="primary" id="base-big" type="button">💧 Stor droppe bas</button>
+        <button class="secondary" id="base-small" type="button">· Liten droppe bas</button>
+        <button class="back" id="acid-small" type="button">· Liten droppe syra</button>
+      </div>
+      <p class="feedback" id="neu-fb" aria-live="assertive"></p>
+    </section>
+    <section class="screen" id="quiz" hidden>
+      <h2>Quiz <span class="count" id="q-count"></span></h2>
+      <p class="question" id="q-text"></p>
+      <div class="choices" id="q-choices"></div>
+      <p class="feedback" id="q-fb" aria-live="assertive"></p>
+      <button class="primary" id="q-next" type="button" hidden>Nästa fråga</button>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
